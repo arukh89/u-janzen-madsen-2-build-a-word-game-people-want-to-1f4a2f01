@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Letters — find the letters nobody pronounces</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main>
+  <section id="screen-start">
+    <h1>GHOST LETTERS</h1>
+    <p class="tagline">Find the letters nobody pronounces.</p>
+    <p class="twist">English is haunted: thousands of words carry letters that make no sound at all. Hunt them down — tap every silent letter in the word before your three hearts run out.</p>
+    <div id="example-tiles" aria-label="Example: the word KNIGHT with its silent letters K, G and H shown as ghosts"></div>
+    <p class="example-caption">KNIGHT is said “nite” — the K, G and H are ghosts.</p>
+    <div class="how-to">
+      <div class="how-to-card"><strong>1 · Read the clue</strong>Each word comes with a clue to its meaning, so you hunt by sound, not by guessing.</div>
+      <div class="how-to-card"><strong>2 · Tap the ghosts</strong>Tap a letter you think is silent. Right: it fades into a ghost and scores. Wrong: the letter is alive, and you lose a heart.</div>
+      <div class="how-to-card"><strong>3 · Clear 12 words</strong>Banish every ghost in a word to clear it. Words get sneakier, streaks score more, and your ghost alphabet fills in.</div>
+    </div>
+    <p class="controls-line">Controls: click or tap the letter tiles. “Reveal the ghosts” gives up a word. 12 words · 3 hearts · no timer.</p>
+    <button id="btn-play" class="big-button" type="button">Start hunting</button>
+  </section>
+
+  <section id="screen-play" hidden>
+    <div class="hud">
+      <span id="hud-word">Word 1 of 12</span>
+      <span id="hud-hearts" aria-label="Hearts left">♥♥♥</span>
+      <span id="hud-score">Score 0</span>
+      <span id="hud-streak">Streak —</span>
+    </div>
+    <div id="progress" aria-hidden="true"></div>
+    <p id="clue">Clue: </p>
+    <p id="hud-ghosts">ghosts hiding</p>
+    <div id="tiles" role="group" aria-label="Word letters"></div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite">Tap a letter you think nobody pronounces.</p>
+    <button id="btn-give-up" class="ghost-button" type="button">Reveal the ghosts (give up this word)</button>
+    <div id="alphabet" aria-label="Ghost alphabet collection"></div>
+    <p id="alphabet-count">0 of 26 ghost letters banished</p>
+  </section>
+
+  <section id="screen-end" hidden>
+    <p class="end-grade" id="end-grade">Ghost Hunter</p>
+    <p class="end-line" id="end-line"></p>
+    <div class="end-stats">
+      <div class="stat-card"><div class="stat-value" id="end-score">0</div><div class="stat-label">final score</div></div>
+      <div class="stat-card"><div class="stat-value" id="end-words">0 of 12</div><div class="stat-label">words cleared</div></div>
+      <div class="stat-card"><div class="stat-value" id="end-accuracy">0%</div><div class="stat-label">tap accuracy</div></div>
+      <div class="stat-card"><div class="stat-value" id="end-streak">×0</div><div class="stat-label">best streak</div></div>
+    </div>
+    <p class="example-caption" id="end-letters"></p>
+    <ul id="end-word-list"></ul>
+    <button id="btn-again" class="big-button" type="button">Hunt again</button>
+  </section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
